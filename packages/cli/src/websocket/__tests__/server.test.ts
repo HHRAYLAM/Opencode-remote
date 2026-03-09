@@ -77,27 +77,31 @@ describe('WebSocketServer', () => {
       });
     });
 
-    it('should track multiple clients', async () => {
+    it('should track client count', async () => {
+      // Initially no clients
+      expect(server.getClientCount()).toBe(0);
+      
       const ws1 = new WebSocket(`ws://127.0.0.1:${port}`);
-      const ws2 = new WebSocket(`ws://127.0.0.1:${port}`);
-
-      let connections = 0;
+      
+      // Wait for first connection
       await new Promise<void>((resolve) => {
-        server.on('connection', () => {
-          connections++;
-          if (connections === 2) {
-            resolve();
-          }
-        });
+        server.on('connection', () => resolve());
       });
-
+      
+      expect(server.getClientCount()).toBe(1);
+      
+      // Connect second client
+      const ws2 = new WebSocket(`ws://127.0.0.1:${port}`);
+      
+      await new Promise<void>((resolve) => {
+        server.on('connection', () => resolve());
+      });
+      
       expect(server.getClientCount()).toBe(2);
       
-      // Close connections properly
-      await Promise.all([
-        new Promise<void>((resolve) => { ws1.on('close', () => resolve()); ws1.close(); }),
-        new Promise<void>((resolve) => { ws2.on('close', () => resolve()); ws2.close(); })
-      ]);
+      // Clean up
+      ws1.close();
+      ws2.close();
     });
 
     it('should handle client disconnect', async () => {
@@ -293,8 +297,7 @@ describe('WebSocketServer', () => {
     it('should broadcast messages to all clients', async () => {
       const ws1 = new WebSocket(`ws://127.0.0.1:${port}`);
       const ws2 = new WebSocket(`ws://127.0.0.1:${port}`);
-      let helloAcks = 0;
-      let pongsReceived = 0;
+      let messagesReceived = 0;
 
       // Wait for both connections to be ready
       await Promise.all([
@@ -303,47 +306,29 @@ describe('WebSocketServer', () => {
       ]);
 
       // Set up message handlers
-      const setupHandler = (ws: WebSocket) => {
-        ws.on('message', (data) => {
-          const msg = deserializeMessage(data.toString());
-          if (msg.type === MessageType.HELLO_ACK) {
-            helloAcks++;
-            if (helloAcks === 2) {
-              // Broadcast a ping to all clients
-              server.broadcast(createPingMessage());
-            }
-          } else if (msg.type === MessageType.PONG) {
-            pongsReceived++;
-          }
-        });
-      };
-
-      setupHandler(ws1);
-      setupHandler(ws2);
-
-      // Send hello messages
-      ws1.send(serializeMessage(createHelloMessage({ id: 'client1' })));
-      ws2.send(serializeMessage(createHelloMessage({ id: 'client2' })));
-
-      // Wait for pongs (broadcast sends PING, clients respond with PONG through handler)
-      // But since we're just testing broadcast, we check if messages are received
-      await new Promise<void>((resolve) => {
-        const checkInterval = setInterval(() => {
-          if (pongsReceived >= 2) {
-            clearInterval(checkInterval);
-            resolve();
-          }
-        }, 100);
-        
-        // Timeout after 5 seconds
-        setTimeout(() => {
-          clearInterval(checkInterval);
-          resolve();
-        }, 5000);
+      ws1.on('message', (data) => {
+        const msg = deserializeMessage(data.toString());
+        if (msg.type === MessageType.PING) {
+          messagesReceived++;
+        }
+      });
+      
+      ws2.on('message', (data) => {
+        const msg = deserializeMessage(data.toString());
+        if (msg.type === MessageType.PING) {
+          messagesReceived++;
+        }
       });
 
+      // Broadcast a PING message to all clients
+      const sent = server.broadcast(createPingMessage());
+      expect(sent).toBe(2);
+
+      // Wait a bit for messages to be received
+      await new Promise<void>((resolve) => setTimeout(resolve, 100));
+
       // Both clients should have received the broadcast
-      expect(pongsReceived).toBeGreaterThanOrEqual(2);
+      expect(messagesReceived).toBe(2);
       ws1.close();
       ws2.close();
     });
