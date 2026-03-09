@@ -36,11 +36,19 @@ import {
   isSessionStartAckMessage,
   isSessionEndMessage,
   isSessionEndAckMessage,
+  isSessionListMessage,
+  isSessionListAckMessage,
+  isSessionStateMessage,
   isTextMessage,
   isContentMessage,
+  isToolListMessage,
+  isToolListAckMessage,
   isToolCallMessage,
   isToolResultMessage,
   isErrorMessage,
+  isStreamStartMessage,
+  isStreamChunkMessage,
+  isStreamEndMessage,
   ErrorCode,
   ToolStatus,
   SessionState,
@@ -49,8 +57,10 @@ import {
   type SessionInfo,
   type ToolRequest,
   type ToolResult,
-  type ContentBlock
+  type ContentBlock,
+  type ToolDefinition
 } from '../../src/protocol';
+
 
 describe('Protocol Messages', () => {
   describe('generateMessageId', () => {
@@ -527,7 +537,88 @@ describe('Protocol Messages', () => {
       expect(isErrorMessage(messages.error)).toBe(true);
       expect(isErrorMessage(messages.text)).toBe(false);
     });
+
+    it('isSessionListMessage should work correctly', () => {
+      const sessionListMsg: Message = {
+        ...createBaseMessage(MessageType.SESSION_LIST),
+        sessionId: 's1'
+      } as Message;
+      expect(isSessionListMessage(sessionListMsg)).toBe(true);
+      expect(isSessionListMessage(messages.text)).toBe(false);
+    });
+
+    it('isSessionListAckMessage should work correctly', () => {
+      const sessionListAckMsg: Message = {
+        ...createBaseMessage(MessageType.SESSION_LIST_ACK),
+        sessions: []
+      } as Message;
+      expect(isSessionListAckMessage(sessionListAckMsg)).toBe(true);
+      expect(isSessionListAckMessage(messages.text)).toBe(false);
+    });
+
+    it('isSessionStateMessage should work correctly', () => {
+      const sessionStateMsg: Message = {
+        ...createBaseMessage(MessageType.SESSION_STATE),
+        sessionId: 's1',
+        state: SessionState.ACTIVE
+      } as Message;
+      expect(isSessionStateMessage(sessionStateMsg)).toBe(true);
+      expect(isSessionStateMessage(messages.text)).toBe(false);
+    });
+
+    it('isToolListMessage should work correctly', () => {
+      const toolListMsg: Message = {
+        ...createBaseMessage(MessageType.TOOL_LIST),
+        sessionId: 's1'
+      } as Message;
+      expect(isToolListMessage(toolListMsg)).toBe(true);
+      expect(isToolListMessage(messages.text)).toBe(false);
+    });
+
+    it('isToolListAckMessage should work correctly', () => {
+      const toolListAckMsg: Message = {
+        ...createBaseMessage(MessageType.TOOL_LIST_ACK),
+        tools: [] as ToolDefinition[]
+      } as Message;
+      expect(isToolListAckMessage(toolListAckMsg)).toBe(true);
+      expect(isToolListAckMessage(messages.text)).toBe(false);
+    });
+
+    it('isStreamStartMessage should work correctly', () => {
+      const streamStartMsg: Message = {
+        ...createBaseMessage(MessageType.STREAM_START),
+        sessionId: 's1',
+        streamId: 'stream-1',
+        contentType: 'text'
+      } as Message;
+      expect(isStreamStartMessage(streamStartMsg)).toBe(true);
+      expect(isStreamStartMessage(messages.text)).toBe(false);
+    });
+
+    it('isStreamChunkMessage should work correctly', () => {
+      const streamChunkMsg: Message = {
+        ...createBaseMessage(MessageType.STREAM_CHUNK),
+        sessionId: 's1',
+        streamId: 'stream-1',
+        sequence: 1,
+        content: 'test'
+      } as Message;
+      expect(isStreamChunkMessage(streamChunkMsg)).toBe(true);
+      expect(isStreamChunkMessage(messages.text)).toBe(false);
+    });
+
+    it('isStreamEndMessage should work correctly', () => {
+      const streamEndMsg: Message = {
+        ...createBaseMessage(MessageType.STREAM_END),
+        sessionId: 's1',
+        streamId: 'stream-1',
+        success: true
+      } as Message;
+      expect(isStreamEndMessage(streamEndMsg)).toBe(true);
+      expect(isStreamEndMessage(messages.text)).toBe(false);
+    });
   });
+
 
   describe('Message Type Enum', () => {
     it('should have all expected message types', () => {

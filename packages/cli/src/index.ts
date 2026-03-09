@@ -161,6 +161,8 @@ program
 export { OpenCodeRunner, runOpenCode, isOpenCodeAvailable, VERSION };
 export type { RunOptions, RunResult, RunnerEvents } from './runner.js';
 
+// Export WebSocket module
+export * from './websocket/index.js';
 // Run CLI if executed directly
 program.parse();
 
