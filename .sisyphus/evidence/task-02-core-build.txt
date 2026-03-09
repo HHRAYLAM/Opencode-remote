@@ -1,0 +1,39 @@
+Task 2: Core Package Setup - Build Evidence
+==========================================
+
+Date: 2026-03-10
+Status: SUCCESS
+
+Files Created:
+- packages/core/package.json (@opencode/remote-core)
+- packages/core/tsconfig.json (extends ../../tsconfig.base.json)
+- packages/core/vitest.config.ts (ESM mode)
+- packages/core/src/index.ts (exports VERSION string)
+- packages/core/test/ (directory)
+- packages/core/docs/ (directory)
+
+Build Output:
+- packages/core/dist/index.js
+- packages/core/dist/index.d.ts
+
+Verification Commands:
+✓ npm install - 77 packages installed
+✓ npm run build - TypeScript compilation successful
+✓ npm run test - Vitest passed (no test files, exit code 0)
+
+Package Structure:
+```
+packages/core/
+├── package.json
+├── tsconfig.json
+├── vitest.config.ts
+├── src/
+│   └── index.ts
+├── test/
+├── docs/
+└── dist/
+    ├── index.js
+    └── index.d.ts
+```
+
+Package exports: VERSION = '0.0.0'
