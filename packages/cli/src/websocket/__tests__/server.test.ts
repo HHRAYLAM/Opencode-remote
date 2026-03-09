@@ -285,7 +285,7 @@ describe('WebSocketServer', () => {
       let helloAcks = 0;
       let received = 0;
 
-      const onMessage = (ws: WebSocket, data: Buffer) => {
+      const onMessage = (_ws: WebSocket, data: Buffer) => {
         const msg = deserializeMessage(data.toString());
         if (msg.type === MessageType.HELLO_ACK) {
           helloAcks++;

@@ -364,6 +364,7 @@ export class OpenCodeClient {
                   status: ToolStatus.COMPLETED,
                   output: chunks.join('')
                 }
+              });
             } else {
               resolve({ success: false, error });
             }
@@ -518,7 +519,7 @@ export class OpenCodeClient {
     }
   }
 
-  private handleKeyExchangeAck(message: Message): void {
+  private async handleKeyExchangeAck(message: Message): Promise<void> {
     if (!isKeyExchangeAckMessage(message)) return;
 
     if (!message.success) {
@@ -532,7 +533,7 @@ export class OpenCodeClient {
         publicKeyToHex(Buffer.from(message.ephemeralPublicKey, 'base64'))
       );
       const sharedSecret = computeSharedSecret(this.keyPair.privateKey, serverPublicKey);
-      this.sessionKey = deriveAESKey(sharedSecret, 'session');
+      this.sessionKey = await deriveAESKey(sharedSecret, 'session');
       this.state.encrypted = true;
     }
 
@@ -540,7 +541,6 @@ export class OpenCodeClient {
     this.startPingInterval();
     this.handlers.onConnect?.();
   }
-
   private handlePing(message: Message): void {
     if (!isPingMessage(message)) return;
 

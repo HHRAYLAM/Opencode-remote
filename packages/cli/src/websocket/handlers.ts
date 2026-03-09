@@ -11,12 +11,9 @@ import {
   DisconnectMessage,
   SessionStartMessage,
   SessionEndMessage,
-  SessionListMessage,
   TextMessage,
   ContentMessage,
-  ToolListMessage,
   ToolCallMessage,
-  KeyExchangeMessage,
   SessionListAckMessage,
   ToolListAckMessage,
   isHelloMessage,
@@ -42,7 +39,6 @@ import {
   SessionInfo,
   ToolDefinition,
   ToolStatus,
-  ToolResult,
   generateMessageId,
   PROTOCOL_VERSION
 } from '@opencode/remote-core';
@@ -220,10 +216,7 @@ function handleText(message: Message, context: HandlerContext): void {
   }
 
   // Update session activity
-  session.lastActivity = Date.now();
-
-  // Echo the message back (in a real implementation, this would be processed)
-  // For now, we just acknowledge receipt by updating lastActivity
+  session.lastActiveAt = Date.now();
 }
 
 /**
@@ -247,7 +240,7 @@ function handleContent(message: Message, context: HandlerContext): void {
   }
 
   // Update session activity
-  session.lastActivity = Date.now();
+  session.lastActiveAt = Date.now();
 }
 
 /**
