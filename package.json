@@ -1,0 +1,32 @@
+{
+  "name": "@opencode/remote",
+  "version": "0.0.0",
+  "private": true,
+  "description": "OpenCode Remote SDK - Enable developers to implement remote control for OpenCode",
+  "license": "MIT",
+  "author": "OpenCode Team",
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint",
+    "clean": "pnpm -r run clean"
+  },
+  "keywords": [
+    "opencode",
+    "remote",
+    "sdk",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opencode-remote/sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/opencode-remote/sdk/issues"
+  },
+  "homepage": "https://github.com/opencode-remote/sdk#readme"
+}
