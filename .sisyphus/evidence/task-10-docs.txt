@@ -1,0 +1,51 @@
+# Task 10: Core Package Documentation - Evidence
+# Date: 2026-03-10
+
+## Files Created | 创建的文件
+
+1. packages/core/README.md (208 lines)
+   - Bilingual documentation (English/Chinese)
+   - Package overview and features
+   - Installation instructions
+   - Quick start examples
+   - Module structure
+   - API overview table
+
+2. packages/core/docs/api.md (858 lines)
+   - Complete API reference
+   - Crypto module documentation
+   - Protocol module documentation
+   - Type definitions
+   - Usage examples
+   - Complete working example
+
+## Verification Commands | 验证命令
+
+```bash
+cd /e/opencode-remote-sdk/packages/core
+cat README.md
+ls docs/
+```
+
+## Output | 输出
+
+```
+# @opencode/remote-core
+
+Core utilities for OpenCode Remote SDK | OpenCode Remote SDK 核心工具库
+
+...
+
+docs/
+  api.md
+```
+
+## Checklist | 检查清单
+
+- [x] packages/core/README.md exists (bilingual)
+- [x] packages/core/docs/api.md exists
+- [x] Contains API reference
+- [x] Contains usage examples
+- [x] Bilingual (English/Chinese)
+
+## Task Status: COMPLETED | 任务状态：完成
