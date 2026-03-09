@@ -5,7 +5,9 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "baseUrl": ".",
-    "noEmit": false
+    "noEmit": false,
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"]
   },
   "include": [
     "src/**/*"
