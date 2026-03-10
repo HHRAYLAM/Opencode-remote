@@ -1,0 +1,103 @@
+# Task 12: WebSocket Server Implementation
+
+## Status: COMPLETED
+
+## Files Created
+
+### 1. `packages/cli/src/websocket/server.ts`
+WebSocket server implementation with:
+- `WebSocketServer` class extending EventEmitter
+- Configuration options (port, host, maxConnections, connectionTimeout, pingInterval)
+- Client connection management
+- Message handling and routing
+- Broadcast functionality
+- Connection keepalive with ping/pong
+
+### 2. `packages/cli/src/websocket/handlers.ts`
+Message handlers for all protocol message types:
+- Hello/Ping/Disconnect handlers
+- Session management (start/end/list)
+- Text/Content message handlers
+- Tool list/call handlers
+- Key exchange handler
+- `MessageHandlerRegistry` class for custom handler registration
+
+### 3. `packages/cli/src/websocket/index.ts`
+Module exports for WebSocket functionality
+
+### 4. `packages/cli/src/websocket/__tests__/server.test.ts`
+Comprehensive unit tests covering:
+- Server start/stop
+- Client connections
+- Message handling
+- Broadcast functionality
+- MessageHandlerRegistry
+
+## Dependencies Added
+
+- `ws: ^8.18.0` - WebSocket library
+- `@types/ws: ^8.5.13` - TypeScript types
+- `vitest: ^1.6.0` - Testing framework
+
+## Test Results
+
+```
+✓ src/websocket/__tests__/server.test.ts (22 tests) 304ms
+
+Test Files  1 passed (1)
+Tests       22 passed (22)
+```
+
+## Features Implemented
+
+1. **WebSocket Server**
+   - Listens on configurable port (default: 4097)
+   - Supports multiple client connections
+   - Connection timeout handling
+   - Ping/pong keepalive mechanism
+
+2. **Message Handling**
+   - Protocol message deserialization
+   - Type-based message routing
+   - Error handling for invalid messages
+
+3. **Session Management**
+   - Create/end sessions
+   - List active sessions
+   - Session state tracking
+
+4. **Broadcast**
+   - Send messages to all connected clients
+   - Optional client filtering
+
+## Usage Example
+
+```typescript
+import { WebSocketServer, createWebSocketServer } from '@opencode/remote-cli';
+
+// Create and start server
+const server = await createWebSocketServer({ port: 4097 });
+
+// Send message to specific client
+server.send(clientId, message);
+
+// Broadcast to all clients
+server.broadcast(message);
+
+// Handle events
+server.on('connection', (client) => {
+  console.log('Client connected:', client.clientId);
+});
+
+server.on('message', (client, message) => {
+  console.log('Message from client:', message);
+});
+
+// Stop server
+await server.stop();
+```
+
+## Commit Message
+```
+feat(cli): WebSocket server implementation
+```

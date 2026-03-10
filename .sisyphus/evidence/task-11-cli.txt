@@ -1,0 +1,49 @@
+=== CLI Package Verification ===
+Date: Tue Mar 10 03:50:31     2026
+
+=== Files Created ===
+total 9
+drwxr-xr-x 1 RAYLAMH 197121   0 Mar 10 03:48 .
+drwxr-xr-x 1 RAYLAMH 197121   0 Mar 10 03:46 ..
+drwxr-xr-x 1 RAYLAMH 197121   0 Mar 10 03:48 dist
+drwxr-xr-x 1 RAYLAMH 197121   0 Mar 10 03:48 node_modules
+-rw-r--r-- 1 RAYLAMH 197121 988 Mar 10 03:47 package.json
+drwxr-xr-x 1 RAYLAMH 197121   0 Mar 10 03:48 src
+-rw-r--r-- 1 RAYLAMH 197121 345 Mar 10 03:47 tsconfig.json
+total 16
+drwxr-xr-x 1 RAYLAMH 197121    0 Mar 10 03:48 .
+drwxr-xr-x 1 RAYLAMH 197121    0 Mar 10 03:48 ..
+-rwxr-xr-x 1 RAYLAMH 197121 4391 Mar 10 03:49 index.ts
+-rw-r--r-- 1 RAYLAMH 197121 5332 Mar 10 03:47 runner.ts
+
+=== Build Output ===
+total 42
+drwxr-xr-x 1 RAYLAMH 197121    0 Mar 10 03:48 .
+drwxr-xr-x 1 RAYLAMH 197121    0 Mar 10 03:48 ..
+-rwxr-xr-x 1 RAYLAMH 197121  474 Mar 10 03:49 index.d.ts
+-rw-r--r-- 1 RAYLAMH 197121  428 Mar 10 03:49 index.d.ts.map
+-rwxr-xr-x 1 RAYLAMH 197121 4246 Mar 10 03:49 index.js
+-rw-r--r-- 1 RAYLAMH 197121 4110 Mar 10 03:49 index.js.map
+-rw-r--r-- 1 RAYLAMH 197121 3017 Mar 10 03:49 runner.d.ts
+-rw-r--r-- 1 RAYLAMH 197121 1828 Mar 10 03:49 runner.d.ts.map
+-rw-r--r-- 1 RAYLAMH 197121 4451 Mar 10 03:49 runner.js
+-rw-r--r-- 1 RAYLAMH 197121 3891 Mar 10 03:49 runner.js.map
+
+=== CLI Test: --version ===
+0.0.0
+
+=== CLI Test: --help ===
+Usage: opencode-remote [options] [command]
+
+CLI wrapper for OpenCode Remote SDK
+
+Options:
+  -V, --version              output the version number
+  -h, --help                 display help for command
+
+Commands:
+  start [options] [args...]  Start an OpenCode process
+  run [options] [args...]    Run OpenCode and wait for completion
+  check [options]            Check if OpenCode is available in PATH
+  version [options]          Show version information
+  help [command]             display help for command

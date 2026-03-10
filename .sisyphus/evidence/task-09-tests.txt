@@ -1,0 +1,69 @@
+# Task 9: Core Unit Tests - Evidence
+
+## Test Execution Results
+
+**Date**: 2026-03-10
+
+### Test Summary
+
+```
+Test Files  9 passed (9)
+Tests       278 passed (278)
+Duration    876ms
+```
+
+### Coverage Report
+
+```
+----------------|---------|----------|---------|---------|----------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+----------------|---------|----------|---------|---------|----------------------
+All files       |   95.06 |    94.18 |   97.77 |   95.06 |                      
+ src            |       0 |        0 |       0 |       0 |                      
+  index.ts      |       0 |        0 |       0 |       0 | 1-16                 
+ src/crypto     |   88.21 |    89.15 |   96.96 |   88.21 |                      
+  encryption.ts |   96.29 |       90 |     100 |   96.29 | ...6,368-369,371-378 
+  index.ts      |       0 |        0 |       0 |       0 | 1-73                 
+  kdf.ts        |   94.84 |    88.23 |     100 |   94.84 | 184-185,187-194      
+  keypair.ts    |   98.97 |       92 |     100 |   98.97 | 125-126              
+ src/protocol   |     100 |      100 |     100 |     100 |                      
+  index.ts      |     100 |      100 |     100 |     100 |                      
+  messages.ts   |     100 |      100 |     100 |     100 |                      
+  types.ts      |     100 |      100 |     100 |     100 |                      
+----------------|---------|----------|---------|---------|----------------------
+```
+
+### Test Files Created
+
+#### Crypto Tests (existing)
+- `test/crypto/encryption.test.ts` - 28 tests
+- `test/crypto/kdf.test.ts` - 25 tests  
+- `test/crypto/keypair.test.ts` - 26 tests
+
+#### Protocol Tests (existing + extended)
+- `test/protocol/messages.test.ts` - 62 tests (added 8 new type guard tests)
+- `test/protocol/types.test.ts` - 26 tests
+
+#### Types Tests (new)
+- `test/types/message.test.ts` - 34 tests
+- `test/types/model.test.ts` - 17 tests
+- `test/types/session.test.ts` - 25 tests
+- `test/types/tool.test.ts` - 35 tests
+
+### Coverage Summary by Module
+
+| Module | Statements | Branches | Functions | Lines |
+|--------|------------|----------|-----------|-------|
+| encryption.ts | 96.29% | 90% | 100% | 96.29% |
+| kdf.ts | 94.84% | 88.23% | 100% | 94.84% |
+| keypair.ts | 98.97% | 92% | 100% | 98.97% |
+| protocol/messages.ts | 100% | 100% | 100% | 100% |
+| protocol/types.ts | 100% | 100% | 100% | 100% |
+
+### Notes
+
+- Overall coverage: **95.06%** (exceeds 80% target)
+- All tests passing
+- Crypto index.ts and main index.ts are barrel exports (0% expected)
+- Added comprehensive type tests for message, model, session, and tool types
+- Added missing type guard tests for session list, session state, tool list, and streaming messages

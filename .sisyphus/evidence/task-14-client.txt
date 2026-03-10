@@ -1,0 +1,109 @@
+# Task 14: JS/TS Client Package - Evidence
+
+## Completion Status: ✅ COMPLETED
+
+Date: 2026-03-10
+
+## Files Created
+
+### 1. packages/client/package.json
+- Name: `@opencode/remote-client`
+- Dependencies: `@opencode/remote-core`, `ws`
+- DevDependencies: `@types/ws`, `vitest`, `typescript`
+
+### 2. packages/client/tsconfig.json
+- Extends base config
+- Output: `./dist`
+- Root: `./src`
+
+### 3. packages/client/src/client.ts (763 lines)
+- `OpenCodeClient` class - WebSocket client implementation
+- Connection management with auto-reconnect
+- Session management (start/end sessions)
+- Message handling (text, content, tool calls)
+- Streaming support
+- Encryption support using Core package
+
+### 4. packages/client/src/index.ts
+- Exports `OpenCodeClient` class
+- Re-exports types and enums from core
+
+### 5. packages/client/src/types.ts (132 lines)
+- `ClientConfig` - client configuration
+- `ClientState` - internal state
+- `ClientEventHandlers` - event callbacks
+- Utility types for messaging
+
+### 6. packages/client/test/client.test.ts (417 lines)
+- 15 unit tests covering:
+  - Constructor
+  - Connection/disconnection
+  - Session management
+  - Messaging
+  - State management
+  - Error handling
+  - Utility methods
+
+### 7. packages/client/vitest.config.ts
+- Test configuration
+
+## Test Results
+
+```
+ ✓ test/client.test.ts (15 tests) 642ms
+
+ Test Files  1 passed (1)
+ Tests       15 passed (15)
+ Duration    1.33s
+```
+
+## Build Results
+
+```bash
+$ pnpm build
+> tsc
+# Success - no errors
+```
+
+## Key Features
+
+1. **WebSocket Connection**: Uses `ws` library for Node.js WebSocket support
+2. **Connection Management**: Auto-reconnect, timeout handling, ping/pong
+3. **Session Management**: Create, list, and manage conversation sessions
+4. **Message Types**: Text, content blocks, tool calls with streaming
+5. **Encryption**: End-to-end encryption using X25519 + AES-256-GCM
+6. **Event System**: Comprehensive event handlers for all operations
+
+## Dependencies
+
+- `@opencode/remote-core`: Core types and encryption utilities
+- `ws`: WebSocket implementation for Node.js
+- `vitest`: Testing framework
+
+## Usage Example
+
+```typescript
+import { OpenCodeClient } from '@opencode/remote-client';
+
+const client = new OpenCodeClient({
+  url: 'ws://localhost:3000',
+  name: 'My App',
+  enableEncryption: true
+});
+
+await client.connect();
+const session = await client.startSession('Chat Session');
+await client.sendText('Hello OpenCode!');
+await client.disconnect();
+```
+
+## Verification Commands
+
+```bash
+cd E:/opencode-remote-sdk/packages/client
+pnpm install
+pnpm test
+pnpm build
+```
+
+All verification commands passed successfully.

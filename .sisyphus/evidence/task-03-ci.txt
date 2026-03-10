@@ -1,0 +1,14 @@
+CI/CD GitHub Actions workflow created successfully at .github/workflows/ci.yml
+
+Triggers: push and pull_request on main branch
+Jobs: ci (ubuntu-latest)
+Steps:
+  - Checkout
+  - Setup Node.js 18
+  - Setup pnpm 8
+  - Install dependencies (pnpm install)
+  - Lint (pnpm lint)
+  - Test (pnpm test)
+  - Build (pnpm build)
+
+Verification: File exists and YAML syntax valid
